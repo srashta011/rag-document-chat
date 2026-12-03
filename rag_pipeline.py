@@ -250,9 +250,3 @@ Question:
                     yield chunk.text
 
         return token_gen(), passages, None
-
-Answer based ONLY on the context. If the answer is not in the context, say "I don't have this information."
-"""
-        model = genai.GenerativeModel("gemini-1.5-pro")
-        response = model.generate_content(prompt)
-        return response.text
