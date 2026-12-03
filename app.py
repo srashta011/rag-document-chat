@@ -375,9 +375,13 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 
+  st.markdown(
+    """
     <div class="info-box">
         <div style="font-size:3rem;margin-bottom:1rem;">🧠</div>
         <div style="font-size:1.1rem;margin-bottom:0.5rem;">Ready to explore your documents</div>
         <div style="font-size:0.9rem;">Upload a PDF using the sidebar to get started</div>
     </div>
-    """, unsafe_allow_html=True)
+    """,
+    unsafe_allow_html=True,
+)
