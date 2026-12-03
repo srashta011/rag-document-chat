@@ -1,21 +1,26 @@
+from __future__ import annotations
+
 import os
 import tempfile
-from PyPDF2 import PdfReader
+from pathlib import Path
+from pypdf import PdfReader
 
-def read_pdf(file_obj):
+
+def read_pdf(file_obj) -> str:
     reader = PdfReader(file_obj)
-    text = ""
-    for page in reader.pages:
-        text += page.extract_text()
-    return text
+    pages = [(page.extract_text() or "").strip() for page in reader.pages]
+    return "\n\n".join(p for p in pages if p)
 
-def save_uploaded_file(uploaded_file):
-    with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp:
+
+def save_uploaded_file(uploaded_file) -> str:
+    suffix = Path(uploaded_file.name).suffix.lower() or ".bin"
+    with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
         tmp.write(uploaded_file.getvalue())
         return tmp.name
 
-def delete_temp_file(file_path):
+
+def delete_temp_file(file_path: str | Path) -> None:
     try:
         os.unlink(file_path)
-    except:
+    except OSError:
         pass
