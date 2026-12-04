@@ -1,68 +1,88 @@
-# RAG-Document-Chat
-A smart RAG system that brings your PDFs to life with conversational AI.
+# LexiVault Document Studio 📄🤖
 
-## Features
+**🔴 [Click here to view the Live Dashboard](https://rag-document-chat-lexivault.streamlit.app/)**
 
-- Upload PDF documents
-- Ask questions about your content
-- Get AI-powered answers using Google Gemini
-- Simple and clean interface
+A smart, conversational RAG (Retrieval-Augmented Generation) system that brings your PDFs to life. Upload a document, ask questions, and get accurate, AI-powered answers grounded in your own data.
 
-## Tech Stack
+## 🚀 Features
 
-- Python 3.8+ - Core language
-- Streamlit - Web interface
-- Google Gemini - Embeddings + LLM
-- ChromaDB - Vector database
-- PyPDF2 - PDF processing
+*   **Upload PDF Documents:** Easily ingest your own PDFs directly through the web interface.
+*   **Conversational Q&A:** Ask questions in natural language about the content of your documents.
+*   **AI-Powered Answers:** Leverages Google Gemini for both embeddings and answer generation.
+*   **Semantic Search:** Uses ChromaDB to store and retrieve the most relevant chunks of text.
+*   **Clean Interface:** A simple, intuitive UI built with Streamlit.
 
-## Installation
+## 🛠️ Tech Stack
 
-Clone the repository:
-git clone https://github.com/srashta011/RAG-Document-Chat.git
-cd RAG-Document-Chat
+*   **Language:** Python 3.8+
+*   **Frontend:** Streamlit
+*   **LLM & Embeddings:** Google Gemini
+*   **Vector Database:** ChromaDB
+*   **PDF Processing:** PyPDF2
 
-Install dependencies:
+## 📂 Project Structure
+
+```text
+rag-document-chat/
+├── app.py                  # Main Streamlit application
+├── ingest.py               # PDF processing and chunking
+├── rag_pipeline.py         # RAG logic (retrieval + generation)
+├── utils.py                # Helper functions
+├── requirements.txt        # Project dependencies
+└── .env                    # API key (local only)
+⚙️ Installation & Setup
+1. Clone the repository
+bash
+git clone https://github.com/srashta011/rag-document-chat.git
+cd rag-document-chat
+2. Install dependencies
+bash
 pip install -r requirements.txt
+3. Configure Environment Variables
+Create a .env file in the root directory and add your Google API key:
 
-Create .env file with your API key:
+env
 GOOGLE_API_KEY=your_key_here
-
-Run the app:
+4. Run the Application
+bash
 streamlit run app.py
+🧠 How It Works
+Ingestion: You upload a PDF, and the system extracts the text, splitting it into manageable chunks.
 
-## How It Works
+Embedding: Each chunk is converted into a vector embedding using Google Gemini.
 
-1. Upload a PDF
-2. Text is extracted and split into chunks
-3. Chunks are converted to embeddings using Gemini
-4. Stored in ChromaDB for semantic search
-5. Ask a question, retrieve relevant chunks, Gemini generates answer
+Storage: These embeddings are stored in ChromaDB for fast semantic searching.
 
-## Project Structure
+Retrieval: When you ask a question, the system searches ChromaDB for the most relevant text chunks.
 
-RAG-Document-Chat/
-├── app.py              Main application
-├── ingest.py           PDF processing
-├── rag_pipeline.py     RAG logic
-├── utils.py            Helpers
-├── requirements.txt    Dependencies
-└── .env               API key (local only)
+Generation: The retrieved chunks and your question are sent to Gemini, which generates an accurate, context-aware answer.
 
-## Deployment
+☁️ Deployment
+Streamlit Cloud
+Push your code to GitHub.
 
-1. Push code to GitHub
-2. Go to share.streamlit.io
-3. Sign in with GitHub
-4. Select your repository and click Deploy
-5. Add GOOGLE_API_KEY in Settings -> Secrets
+Go to share.streamlit.io and sign in with GitHub.
 
-## License
+Click Create app and select this repository.
 
-MIT License - see LICENSE file for details.
+Set the main file path to app.py.
 
-## Acknowledgments
+Go to Advanced settings -> Secrets and add:
 
-- Google Gemini AI
-- Streamlit
-- ChromaDB
+toml
+GOOGLE_API_KEY = "your_actual_api_key_here"
+Click Deploy.
+
+📄 License
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+Acknowledgments
+Google Gemini AI
+
+Streamlit
+
+ChromaDB
+
+text
+
+---
