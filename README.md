@@ -1,88 +1,98 @@
 # LexiVault Document Studio 📄🤖
 
-**🔴 [Click here to view the Live Dashboard](https://rag-document-chat-lexivault.streamlit.app/)**
+**🔴 [Click here to view the Live App](https://rag-document-chat-lexivault.streamlit.app/)**
 
-A smart, conversational RAG (Retrieval-Augmented Generation) system that brings your PDFs to life. Upload a document, ask questions, and get accurate, AI-powered answers grounded in your own data.
+A Retrieval-Augmented Generation (RAG) application for asking questions about your documents. Upload PDF, TXT or Markdown files and get answers from Google Gemini, with the retrieved source passages shown.
 
-## 🚀 Features
+> **📌 Note:** Do not upload private or sensitive documents to a shared deployment. All sessions on the same running app share one document store, and document text is sent to the Gemini API.
 
-*   **Upload PDF Documents:** Easily ingest your own PDFs directly through the web interface.
-*   **Conversational Q&A:** Ask questions in natural language about the content of your documents.
-*   **AI-Powered Answers:** Leverages Google Gemini for both embeddings and answer generation.
-*   **Semantic Search:** Uses ChromaDB to store and retrieve the most relevant chunks of text.
-*   **Clean Interface:** A simple, intuitive UI built with Streamlit.
+## 🏗️ Architecture & Workflow
+
+1. **Upload:** Files are identified by a SHA-256 hash, so already indexed files are skipped.
+2. **Extraction:** pypdf reads PDFs page by page; TXT and Markdown files are read as text.
+3. **Chunking:** Text is split into chunks of up to 450 words with a 75-word overlap, preferring sentence endings.
+4. **Embedding:** Chunks are embedded with `gemini-embedding-2`, using up to 4 parallel threads.
+5. **Storage:** Text, vectors and metadata are stored in an in-memory ChromaDB collection.
+6. **Retrieval:** The question is embedded and the closest chunks are retrieved.
+7. **Generation:** `gemini-3.5-flash-lite` streams an answer using the retrieved passages and recent chat messages.
+
+## ✨ Features
+
+* Multiple file upload (PDF, TXT, Markdown)
+* Question answering with streamed responses
+* Expandable source passages with file name, page and chunk number
+* Filtering answers to selected documents
+* Adjustable retrieval depth (1 to 12 chunks, default 4)
+* Strict source grounding option
+* Suggested prompts, chat reset and index clearing
 
 ## 🛠️ Tech Stack
 
-*   **Language:** Python 3.8+
-*   **Frontend:** Streamlit
-*   **LLM & Embeddings:** Google Gemini
-*   **Vector Database:** ChromaDB
-*   **PDF Processing:** PyPDF2
+* **Language:** Python
+* **Frontend:** Streamlit
+* **LLM & Embeddings:** Google Gemini API (`google-genai`)
+* **Vector Database:** ChromaDB
+* **PDF Processing:** pypdf
+* **Configuration:** python-dotenv, Streamlit Secrets
 
 ## 📂 Project Structure
 
 ```text
 rag-document-chat/
-├── app.py                  # Main Streamlit application
-├── ingest.py               # PDF processing and chunking
-├── rag_pipeline.py         # RAG logic (retrieval + generation)
-├── utils.py                # Helper functions
-├── requirements.txt        # Project dependencies
-└── .env                    # API key (local only)
-⚙️ Installation & Setup
-1. Clone the repository
-bash
+├── app.py              # Streamlit interface and session state
+├── ingest.py           # Text extraction and chunking
+├── rag_pipeline.py     # Embedding, retrieval and generation
+├── utils.py            # Temporary file helpers
+├── requirements.txt    # Project dependencies
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+## ⚙️ Installation & Setup
+
+```bash
 git clone https://github.com/srashta011/rag-document-chat.git
 cd rag-document-chat
-2. Install dependencies
-bash
+python -m venv venv
+venv\Scripts\activate          # Windows
+# source venv/bin/activate     # Mac/Linux
 pip install -r requirements.txt
-3. Configure Environment Variables
-Create a .env file in the root directory and add your Google API key:
+```
 
-env
-GOOGLE_API_KEY=your_key_here
-4. Run the Application
-bash
+Create a `.env` file in the project folder:
+
+```text
+GEMINI_API_KEY=your_key_here
+```
+
+`GOOGLE_API_KEY` also works.
+
+## 🎯 How to Use
+
+```bash
 streamlit run app.py
-🧠 How It Works
-Ingestion: You upload a PDF, and the system extracts the text, splitting it into manageable chunks.
+```
 
-Embedding: Each chunk is converted into a vector embedding using Google Gemini.
+1. Open **Document Library**, upload files and click **Process & Index Files**.
+2. Ask questions in **Chat Workspace**.
+3. Adjust options in **Retrieval Settings**.
 
-Storage: These embeddings are stored in ChromaDB for fast semantic searching.
+## ☁️ Deployment
 
-Retrieval: When you ask a question, the system searches ChromaDB for the most relevant text chunks.
+On Streamlit Community Cloud, set the main file to `app.py` and add this under Secrets:
 
-Generation: The retrieved chunks and your question are sent to Gemini, which generates an accurate, context-aware answer.
+```toml
+GEMINI_API_KEY = "your_key_here"
+```
 
-☁️ Deployment
-Streamlit Cloud
-Push your code to GitHub.
+## 🚀 Future Improvements
 
-Go to share.streamlit.io and sign in with GitHub.
+* Separate document storage for each user
+* Evaluate retrieval and answer quality
+* Add OCR for scanned documents
+* Add automated tests
 
-Click Create app and select this repository.
+## 📄 License
 
-Set the main file path to app.py.
-
-Go to Advanced settings -> Secrets and add:
-
-toml
-GOOGLE_API_KEY = "your_actual_api_key_here"
-Click Deploy.
-
-📄 License
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-Acknowledgments
-Google Gemini AI
-
-Streamlit
-
-ChromaDB
-
-text
-
----
+This project is licensed under the MIT License.
